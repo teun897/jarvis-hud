@@ -264,7 +264,32 @@ button:active {
     </p>
   </section>
 
-  <section class="panel monitor">
+  
+<section class="panel monitor">
+  <h2>SYSTEM MONITOR</h2>
+
+  <p>BATTERY: <span id="battery">CHECKING...</span></p>
+  <div class="bar">
+    <div class="fill" id="battery-bar" style="width:0%"></div>
+  </div>
+
+  <p>POWER: <span id="charging" class="status">CHECKING...</span></p>
+
+  <p>NETWORK:
+    <span id="network" class="status">CHECKING...</span>
+  </p>
+
+  <p>LOCAL TIME:
+    <span id="local-time">--:--:--</span>
+  </p>
+
+  <p>SYSTEM:
+    <span class="status">OPERATIONAL</span>
+  </p>
+
+  <p class="footer">STARK LIVE DIAGNOSTICS v3.0</p>
+</section>
+
     <h2>SYSTEM MONITOR</h2>
 
     <p>CPU LOAD <span id="cpu">32%</span></p>
@@ -375,7 +400,7 @@ function resetSystem() {
   updateStatus();
 }
 
-function updateMonitor() {
+setInterval(updateMonitor, 3000);
   const cpu = Math.floor(Math.random() * 40) + 20;
   const ram = Math.floor(Math.random() * 30) + 45;
 
@@ -391,6 +416,62 @@ setInterval(updateClock, 1000);
 
 updateMonitor();
 setInterval(updateMonitor, 3000);
+
+function updateLiveMonitor() {
+  document.getElementById("local-time").textContent =
+    new Date().toLocaleTimeString("nl-NL");
+
+  const network = document.getElementById("network");
+
+  network.textContent = navigator.onLine
+    ? "ONLINE"
+    : "OFFLINE";
+}
+
+window.addEventListener("online", updateLiveMonitor);
+window.addEventListener("offline", updateLiveMonitor);
+
+async function updateBattery() {
+  const battery = document.getElementById("battery");
+  const charging = document.getElementById("charging");
+  const bar = document.getElementById("battery-bar");
+
+  if (!navigator.getBattery) {
+    battery.textContent = "NOT SUPPORTED";
+    charging.textContent = "NOT AVAILABLE";
+    return;
+  }
+
+  try {
+    const info = await navigator.getBattery();
+
+    function refresh() {
+      const percentage = Math.round(info.level * 100);
+
+      battery.textContent = percentage + "%";
+      charging.textContent = info.charging
+        ? "CHARGING"
+        : "NOT CHARGING";
+
+      bar.style.width = percentage + "%";
+    }
+
+    refresh();
+
+    info.addEventListener("levelchange", refresh);
+    info.addEventListener("chargingchange", refresh);
+
+  } catch (error) {
+    battery.textContent = "NOT AVAILABLE";
+    charging.textContent = "NOT AVAILABLE";
+  }
+}
+
+updateLiveMonitor();
+updateBattery();
+
+setInterval(updateLiveMonitor, 1000);
+
 </script>
 
 </body>

@@ -99,8 +99,20 @@
       speak("Goedendag. J.A.R.V.I.S. is online.");
     }
 
-    function speakJarvis() {
-    function startListening() {
+    
+function speakJarvis() {
+  speak("Ik sta tot uw dienst.");
+}
+
+function speak(message) {
+  if ("speechSynthesis" in window) {
+    const voice = new SpeechSynthesisUtterance(message);
+    voice.lang = "nl-NL";
+    speechSynthesis.speak(voice);
+  }
+}
+
+function startListening() {
   const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
@@ -129,26 +141,13 @@
     speak("Je zei: " + vraag);
   };
 
-  recognition.onerror = function() {
+  recognition.onerror = function(event) {
     document.getElementById("status").textContent =
-      "Ik kon je niet verstaan. Probeer opnieuw.";
-  };
-
-  recognition.onend = function() {
-    console.log("Luisteren gestopt.");
+      "Microfoonfout: " + event.error;
   };
 
   recognition.start();
 }
-    
 
-   
-      if ("speechSynthesis" in window) {
-        const voice = new SpeechSynthesisUtterance(message);
-        voice.lang = "nl-NL";
-        speechSynthesis.speak(voice);
-      }
-    }
-  </script>
-</body>
-</html>
+
+    

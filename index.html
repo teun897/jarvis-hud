@@ -2,114 +2,110 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>J.A.R.V.I.S.</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S.</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: radial-gradient(circle, #102b45, #020812 70%);
-      color: #00d9ff;
-      font-family: Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow-y: auto;
-      overflow-x: hidden;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px;
+  background: radial-gradient(circle, #102b45, #020812 75%);
+  color: #00d9ff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 
-    h1 {
-      font-size: 42px;
-      letter-spacing: 8px;
-      text-shadow: 0 0 20px #00d9ff;
-    }
+h1 {
+  font-size: 38px;
+  letter-spacing: 6px;
+  text-shadow: 0 0 20px #00d9ff;
+}
 
-    #clock {
-      font-size: 28px;
-      margin: 10px; 
-    }
+#clock { font-size: 28px; }
 
-    .circle {
-      width: 150px;
-      height: 150px;
-      border: 5px solid #00d9ff;
-      border-radius: 50%;
-      margin: 15px;
-      box-shadow: 0 0 25px #00d9ff,
-                  inset 0 0 25px #00d9ff;
-      animation: pulse 2s infinite;
-    }
+.circle {
+  width: 150px;
+  height: 150px;
+  border: 5px solid #00d9ff;
+  border-radius: 50%;
+  margin: 20px;
+  box-shadow: 0 0 30px #00d9ff,
+              inset 0 0 25px #00d9ff;
+  animation: pulse 2s infinite;
+}
 
-    @keyframes pulse {
-      50% {
-        box-shadow: 0 0 55px #00d9ff,
-                    inset 0 0 40px #00d9ff;
-      }
-    }
+@keyframes pulse {
+  50% { box-shadow: 0 0 55px #00d9ff,
+                     inset 0 0 40px #00d9ff; }
+}
 
-    button {
-      background: transparent;
-      color: #00d9ff;
-      border: 2px solid #00d9ff;
-      padding: 15px 28px;
-      border-radius: 30px;
-      font-size: 17px;
-      margin: 10px;
-      box-shadow: 0 0 15px #00d9ff;
-    }
+button {
+  background: transparent;
+  color: #00d9ff;
+  border: 2px solid #00d9ff;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 8px;
+  box-shadow: 0 0 15px #00d9ff;
+}
 
-    #status {
-      margin: 20px;
-      font-size: 17px;
-    }
-  </style>
+#status {
+  margin: 15px;
+  font-size: 16px;
+}
+</style>
 </head>
 
 <body>
-  <h1>J.A.R.V.I.S.</h1>
-  <div id="clock">00:00:00</div>
+<h1>J.A.R.V.I.S.</h1>
+<div id="clock">00:00:00</div>
+<div class="circle"></div>
 
-  <div class="circle"></div>
+<p id="status">Systeem staat klaar.</p>
 
-  <p id="status">Systeem staat klaar.</p>
+<button onclick="startJarvis()">START JARVIS</button>
+<button onclick="speakJarvis()">SPREEK</button>
+<button onclick="startListening()">🎤 PRAAT MET JARVIS</button>
 
-  <button onclick="startJarvis()">START JARVIS</button>
-  <button onclick="startListening()">🎤 PRAAT MET JARVIS</button>
-
-  <script>
-    function updateClock() {
-      document.getElementById("clock").textContent =
-        new Date().toLocaleTimeString("nl-NL");
-    }
-
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function startJarvis() {
-      document.getElementById("status").textContent =
-        "Goedendag. J.A.R.V.I.S. is online.";
-      speak("Goedendag. J.A.R.V.I.S. is online.");
-    }
-
-    
-function speakJarvis() {
-  speak("Ik sta tot uw dienst.");
+<script>
+function updateClock() {
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("nl-NL");
 }
 
+updateClock();
+setInterval(updateClock, 1000);
+
 function speak(message) {
-  if ("speechSynthesis" in window) {
-    const voice = new SpeechSynthesisUtterance(message);
-    voice.lang = "nl-NL";
-    speechSynthesis.speak(voice);
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("status").textContent =
+      "Spraak is niet beschikbaar.";
+    return;
   }
+
+  window.speechSynthesis.cancel();
+  const voice = new SpeechSynthesisUtterance(message);
+  voice.lang = "nl-NL";
+  window.speechSynthesis.speak(voice);
+}
+
+function startJarvis() {
+  document.getElementById("status").textContent =
+    "Goedendag. J.A.R.V.I.S. is online.";
+  speak("Goedendag. JARVIS is online.");
+}
+
+function speakJarvis() {
+  speak("Ik sta tot uw dienst.");
 }
 
 function startListening() {
@@ -119,12 +115,11 @@ function startListening() {
 
   if (!SpeechRecognition) {
     document.getElementById("status").textContent =
-      "Spraakherkenning wordt niet ondersteund.";
+      "Spraakherkenning wordt niet ondersteund in deze browser.";
     return;
   }
 
   const recognition = new SpeechRecognition();
-
   recognition.lang = "nl-NL";
   recognition.continuous = false;
   recognition.interimResults = false;
@@ -133,12 +128,12 @@ function startListening() {
     "Ik luister naar je...";
 
   recognition.onresult = function(event) {
-    const vraag = event.results[0][0].transcript;
+    const words = event.results[0][0].transcript;
 
     document.getElementById("status").textContent =
-      "Je zei: " + vraag;
+      "Je zei: " + words;
 
-    speak("Je zei: " + vraag);
+    speak("Je zei: " + words);
   };
 
   recognition.onerror = function(event) {
@@ -146,10 +141,17 @@ function startListening() {
       "Microfoonfout: " + event.error;
   };
 
-  recognition.start();
+  recognition.onend = function() {
+    console.log("Luisteren gestopt.");
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "Kon de microfoon niet starten. Probeer opnieuw.";
+  }
+}
 </script>
 </body>
-</html>}
-
-
-    
+</html>

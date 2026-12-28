@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STARK INDUSTRIES HUD 02</title>
+<title>STARK INDUSTRIES HUD 03</title>
 
 <style>
 * {
@@ -26,24 +26,24 @@ header {
   align-items: center;
   justify-content: center;
   position: relative;
-  letter-spacing: 5px;
+  text-align: center;
 }
 
 header h1 {
   font-size: 23px;
+  letter-spacing: 5px;
   margin: 0;
 }
 
 header p {
   font-size: 10px;
   letter-spacing: 4px;
-  text-align: center;
 }
 
 #stark-clock {
   position: absolute;
   right: 25px;
-  top: 15px;
+  top: 13px;
   text-align: right;
   font-family: monospace;
   text-shadow: 0 0 12px #00d9ff;
@@ -63,7 +63,7 @@ header p {
   padding: 14px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 0.8fr;
+  grid-template-rows: 1fr 0.9fr;
   gap: 14px;
 }
 
@@ -74,9 +74,9 @@ header p {
   padding: 12px;
   text-align: center;
   min-height: 0;
+  overflow: hidden;
   box-shadow: inset 0 0 15px #00334c55,
               0 0 10px #007ba533;
-  position: relative;
 }
 
 .panel h2 {
@@ -86,8 +86,8 @@ header p {
 }
 
 .reactor {
-  width: min(155px, 30vh);
-  height: min(155px, 30vh);
+  width: min(155px, 27vh);
+  height: min(155px, 27vh);
   border: 7px solid #00cfff;
   border-radius: 50%;
   margin: 8px auto;
@@ -110,9 +110,14 @@ header p {
   50% { transform: scale(1.06); }
 }
 
+.reactor.off {
+  animation: none;
+  opacity: .25;
+}
+
 .radar {
-  width: min(155px, 30vh);
-  height: min(155px, 30vh);
+  width: min(155px, 27vh);
+  height: min(155px, 27vh);
   border: 2px solid #00d9ff;
   border-radius: 50%;
   margin: 8px auto;
@@ -136,19 +141,27 @@ header p {
   animation: scan 3s linear infinite;
 }
 
+.radar.paused::after {
+  animation: none;
+}
+
 @keyframes scan {
   to { transform: rotate(360deg); }
 }
 
 .monitor {
   text-align: left;
-  padding: 8px 15px;
+  padding: 12px 20px;
   font-family: monospace;
+}
+
+.monitor h2 {
+  text-align: center;
 }
 
 .monitor p {
   font-size: 12px;
-  margin: 9px 0;
+  margin: 11px 0;
 }
 
 .bar {
@@ -163,14 +176,14 @@ header p {
   height: 100%;
   background: #00d9ff;
   box-shadow: 0 0 10px #00d9ff;
+  transition: width .4s;
 }
 
 .status {
   color: #61ffb2;
-  font-size: 12px;
 }
 
-button {
+.controls button {
   background: #063454;
   color: #00d9ff;
   border: 1px solid #00d9ff;
@@ -181,20 +194,15 @@ button {
   cursor: pointer;
 }
 
-button:active {
+.controls button:active {
   background: #087caa;
-}
-
-.off {
-  animation: none;
-  opacity: .3;
 }
 
 .footer {
   font-size: 9px;
   letter-spacing: 2px;
   opacity: .6;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 @media (max-width: 650px) {
@@ -207,7 +215,7 @@ button:active {
   }
 
   header h1 {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   #stark-clock {
@@ -235,7 +243,7 @@ button:active {
 <header>
   <div>
     <h1>STARK INDUSTRIES</h1>
-    <p>ADVANCED HUD SYSTEM 02</p>
+    <p>ADVANCED HUD SYSTEM 03</p>
   </div>
 
   <div id="stark-clock">
@@ -248,17 +256,21 @@ button:active {
 
   <section class="panel">
     <h2>ARC REACTOR</h2>
+
     <div class="reactor" id="reactor">
       <div class="core"></div>
     </div>
-    <p id="reactor-status" class="status">
+
+    <p class="status" id="reactor-status">
       ENERGY CORE: ONLINE
     </p>
   </section>
 
   <section class="panel">
     <h2>RADAR SCANNER</h2>
+
     <div class="radar" id="radar"></div>
+
     <p class="status" id="radar-status">
       SCANNING...
     </p>
@@ -267,19 +279,27 @@ button:active {
   <section class="panel monitor">
     <h2>SYSTEM MONITOR</h2>
 
-    <p>CPU LOAD <span id="cpu">32%</span></p>
+    <p>BATTERY: <span id="battery">CHECKING...</span></p>
+
     <div class="bar">
-      <div class="fill" id="cpu-bar" style="width:32%"></div>
+      <div class="fill" id="battery-bar" style="width:0%"></div>
     </div>
 
-    <p>MEMORY <span id="ram">58%</span></p>
-    <div class="bar">
-      <div class="fill" id="ram-bar" style="width:58%"></div>
-    </div>
+    <p>POWER: <span id="charging" class="status">CHECKING...</span></p>
 
-    <p>NETWORK: <span class="status">CONNECTED</span></p>
-    <p>SYSTEM: <span class="status">OPERATIONAL</span></p>
-    <p class="footer">STARK DIAGNOSTICS v2.0</p>
+    <p>NETWORK:
+      <span id="network" class="status">CHECKING...</span>
+    </p>
+
+    <p>LOCAL TIME:
+      <span id="local-time">--:--:--</span>
+    </p>
+
+    <p>SYSTEM:
+      <span class="status">OPERATIONAL</span>
+    </p>
+
+    <p class="footer">STARK LIVE DIAGNOSTICS v3.0</p>
   </section>
 
   <section class="panel controls">
@@ -302,7 +322,7 @@ button:active {
     </p>
 
     <p class="footer">
-      STARK INDUSTRIES // HUD 02
+      STARK INDUSTRIES // HUD 03
     </p>
   </section>
 
@@ -315,42 +335,27 @@ let radarOn = true;
 function updateClock() {
   const now = new Date();
 
-  document.getElementById("stark-time")
-    .textContent = now.toLocaleTimeString("nl-NL");
+  document.getElementById("stark-time").textContent =
+    now.toLocaleTimeString("nl-NL");
 
-  document.getElementById("stark-date")
-    .textContent = now.toLocaleDateString("nl-NL", {
+  document.getElementById("stark-date").textContent =
+    now.toLocaleDateString("nl-NL", {
       weekday: "long",
       day: "numeric",
       month: "long",
       year: "numeric"
     }).toUpperCase();
+
+  document.getElementById("local-time").textContent =
+    now.toLocaleTimeString("nl-NL");
 }
 
-function toggleReactor() {
-  reactorOn = !reactorOn;
+function updateNetwork() {
+  const network = document.getElementById("network");
 
-  document.getElementById("reactor")
-    .classList.toggle("off", !reactorOn);
-
-  document.getElementById("reactor-status")
-    .textContent = reactorOn
-      ? "ENERGY CORE: ONLINE"
-      : "ENERGY CORE: OFFLINE";
-
-  updateStatus();
-}
-
-function toggleRadar() {
-  radarOn = !radarOn;
-
-  document.getElementById("radar")
-    .style.animation = radarOn ? "" : "none";
-
-  document.getElementById("radar-status")
-    .textContent = radarOn ? "SCANNING..." : "SCANNER PAUSED";
-
-  updateStatus();
+  network.textContent = navigator.onLine
+    ? "ONLINE"
+    : "OFFLINE";
 }
 
 function updateStatus() {
@@ -359,12 +364,36 @@ function updateStatus() {
     " | RADAR: " + (radarOn ? "ONLINE" : "OFFLINE");
 }
 
+function toggleReactor() {
+  reactorOn = !reactorOn;
+
+  document.getElementById("reactor")
+    .classList.toggle("off", !reactorOn);
+
+  document.getElementById("reactor-status").textContent =
+    reactorOn ? "ENERGY CORE: ONLINE" : "ENERGY CORE: OFFLINE";
+
+  updateStatus();
+}
+
+function toggleRadar() {
+  radarOn = !radarOn;
+
+  document.getElementById("radar")
+    .classList.toggle("paused", !radarOn);
+
+  document.getElementById("radar-status").textContent =
+    radarOn ? "SCANNING..." : "SCANNER PAUSED";
+
+  updateStatus();
+}
+
 function resetSystem() {
   reactorOn = true;
   radarOn = true;
 
   document.getElementById("reactor").classList.remove("off");
-  document.getElementById("radar").style.animation = "";
+  document.getElementById("radar").classList.remove("paused");
 
   document.getElementById("reactor-status").textContent =
     "ENERGY CORE: ONLINE";
@@ -375,22 +404,51 @@ function resetSystem() {
   updateStatus();
 }
 
-function updateMonitor() {
-  const cpu = Math.floor(Math.random() * 40) + 20;
-  const ram = Math.floor(Math.random() * 30) + 45;
+async function updateBattery() {
+  const battery = document.getElementById("battery");
+  const charging = document.getElementById("charging");
+  const bar = document.getElementById("battery-bar");
 
-  document.getElementById("cpu").textContent = cpu + "%";
-  document.getElementById("ram").textContent = ram + "%";
+  if (!navigator.getBattery) {
+    battery.textContent = "NOT SUPPORTED";
+    charging.textContent = "NOT AVAILABLE";
+    return;
+  }
 
-  document.getElementById("cpu-bar").style.width = cpu + "%";
-  document.getElementById("ram-bar").style.width = ram + "%";
+  try {
+    const info = await navigator.getBattery();
+
+    function refresh() {
+      const percentage = Math.round(info.level * 100);
+
+      battery.textContent = percentage + "%";
+      charging.textContent = info.charging
+        ? "CHARGING"
+        : "NOT CHARGING";
+
+      bar.style.width = percentage + "%";
+    }
+
+    refresh();
+
+    info.addEventListener("levelchange", refresh);
+    info.addEventListener("chargingchange", refresh);
+
+  } catch (error) {
+    battery.textContent = "NOT AVAILABLE";
+    charging.textContent = "NOT AVAILABLE";
+  }
 }
 
 updateClock();
+updateNetwork();
+updateBattery();
+updateStatus();
+
 setInterval(updateClock, 1000);
 
-updateMonitor();
-setInterval(updateMonitor, 3000);
+window.addEventListener("online", updateNetwork);
+window.addEventListener("offline", updateNetwork);
 </script>
 
 </body>

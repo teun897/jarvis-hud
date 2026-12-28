@@ -82,7 +82,7 @@
   <p id="status">Systeem staat klaar.</p>
 
   <button onclick="startJarvis()">START JARVIS</button>
-  <button onclick="speakJarvis()">SPREEK</button>
+  <button onclick="startListening()">🎤 PRAAT MET JARVIS</button>
 
   <script>
     function updateClock() {
@@ -100,10 +100,49 @@
     }
 
     function speakJarvis() {
-      speak("Ik sta tot uw dienst.");
-    }
+    function startListening() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-    function speak(message) {
+  if (!SpeechRecognition) {
+    document.getElementById("status").textContent =
+      "Spraakherkenning wordt niet ondersteund.";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "nl-NL";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  document.getElementById("status").textContent =
+    "Ik luister naar je...";
+
+  recognition.onresult = function(event) {
+    const vraag = event.results[0][0].transcript;
+
+    document.getElementById("status").textContent =
+      "Je zei: " + vraag;
+
+    speak("Je zei: " + vraag);
+  };
+
+  recognition.onerror = function() {
+    document.getElementById("status").textContent =
+      "Ik kon je niet verstaan. Probeer opnieuw.";
+  };
+
+  recognition.onend = function() {
+    console.log("Luisteren gestopt.");
+  };
+
+  recognition.start();
+}
+    
+
+   
       if ("speechSynthesis" in window) {
         const voice = new SpeechSynthesisUtterance(message);
         voice.lang = "nl-NL";

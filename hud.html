@@ -4,53 +4,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STARK HUD 01</title>
+<title>STARK INDUSTRIES HUD 02</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background: #020914;
   color: #00d9ff;
   font-family: Arial, sans-serif;
-  text-align: center;
+  overflow: hidden;
 }
 
 header {
-  padding: 22px;
+  height: 85px;
   border-bottom: 1px solid #087caa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
   letter-spacing: 5px;
 }
 
-h1 { font-size: 25px; }
+header h1 {
+  font-size: 23px;
+  margin: 0;
+}
+
+header p {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+#stark-clock {
+  position: absolute;
+  right: 25px;
+  top: 15px;
+  text-align: right;
+  font-family: monospace;
+  text-shadow: 0 0 12px #00d9ff;
+}
+
+#stark-time {
+  font-size: 25px;
+}
+
+#stark-date {
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.dashboard {
+  height: calc(100dvh - 85px);
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 0.8fr;
+  gap: 14px;
+}
 
 .panel {
-  margin: 20px auto;
-  padding: 20px;
-  width: 90%;
-  max-width: 650px;
-  border: 1px solid #087caa;
   background: #061629;
+  border: 1px solid #087caa;
   border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  min-height: 0;
+  box-shadow: inset 0 0 15px #00334c55,
+              0 0 10px #007ba533;
+  position: relative;
+}
+
+.panel h2 {
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin: 5px 0 12px;
 }
 
 .reactor {
-  width: 180px;
-  height: 180px;
-  margin: 20px auto;
+  width: min(155px, 30vh);
+  height: min(155px, 30vh);
   border: 7px solid #00cfff;
   border-radius: 50%;
-  box-shadow: 0 0 25px #00cfff, inset 0 0 25px #00cfff;
+  margin: 8px auto;
   display: grid;
   place-items: center;
+  box-shadow: 0 0 25px #00cfff,
+              inset 0 0 25px #00cfff;
   animation: pulse 2s infinite;
 }
 
 .core {
-  width: 85px;
-  height: 85px;
+  width: 65px;
+  height: 65px;
+  background: #a4f6ff;
   border-radius: 50%;
-  background: #8df4ff;
   box-shadow: 0 0 35px #00d9ff;
 }
 
@@ -59,13 +111,14 @@ h1 { font-size: 25px; }
 }
 
 .radar {
-  width: 170px;
-  height: 170px;
-  margin: auto;
+  width: min(155px, 30vh);
+  height: min(155px, 30vh);
   border: 2px solid #00d9ff;
   border-radius: 50%;
+  margin: 8px auto;
   background: repeating-radial-gradient(
-    circle, transparent 0 25px, #075075 26px 27px
+    circle, transparent 0 23px,
+    #075075 24px 25px
   );
   position: relative;
   overflow: hidden;
@@ -76,7 +129,9 @@ h1 { font-size: 25px; }
   position: absolute;
   inset: 0;
   background: conic-gradient(
-    transparent 0deg, #00d9ff66 70deg, transparent 90deg
+    transparent 0deg,
+    #00d9ff66 70deg,
+    transparent 90deg
   );
   animation: scan 3s linear infinite;
 }
@@ -85,23 +140,92 @@ h1 { font-size: 25px; }
   to { transform: rotate(360deg); }
 }
 
+.monitor {
+  text-align: left;
+  padding: 8px 15px;
+  font-family: monospace;
+}
+
+.monitor p {
+  font-size: 12px;
+  margin: 9px 0;
+}
+
+.bar {
+  height: 7px;
+  background: #102b40;
+  border-radius: 10px;
+  margin: 5px 0 12px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: #00d9ff;
+  box-shadow: 0 0 10px #00d9ff;
+}
+
+.status {
+  color: #61ffb2;
+  font-size: 12px;
+}
+
 button {
   background: #063454;
   color: #00d9ff;
   border: 1px solid #00d9ff;
-  padding: 12px 18px;
-  margin: 6px;
+  padding: 10px 12px;
+  margin: 5px;
   border-radius: 7px;
   font-weight: bold;
+  cursor: pointer;
 }
 
-button:active { background: #087caa; }
-
-#status { color: #61ffb2; }
+button:active {
+  background: #087caa;
+}
 
 .off {
   animation: none;
   opacity: .3;
+}
+
+.footer {
+  font-size: 9px;
+  letter-spacing: 2px;
+  opacity: .6;
+  margin-top: 10px;
+}
+
+@media (max-width: 650px) {
+  body {
+    overflow: auto;
+  }
+
+  header {
+    height: 100px;
+  }
+
+  header h1 {
+    font-size: 16px;
+  }
+
+  #stark-clock {
+    top: 65px;
+    right: 10px;
+  }
+
+  .dashboard {
+    height: auto;
+    min-height: calc(100dvh - 100px);
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 220px 190px 160px;
+  }
+
+  .monitor,
+  .controls {
+    grid-column: span 2;
+  }
 }
 </style>
 </head>
@@ -109,52 +233,123 @@ button:active { background: #087caa; }
 <body>
 
 <header>
-  <h1>STARK INDUSTRIES</h1>
-  <p>HUD SYSTEM 01</p>
+  <div>
+    <h1>STARK INDUSTRIES</h1>
+    <p>ADVANCED HUD SYSTEM 02</p>
+  </div>
+
+  <div id="stark-clock">
+    <div id="stark-time">00:00:00</div>
+    <div id="stark-date">LOADING...</div>
+  </div>
 </header>
 
-<div class="panel">
-  <h2>ARC REACTOR</h2>
-  <div class="reactor" id="reactor">
-    <div class="core"></div>
-  </div>
-  <p>ENERGY CORE: ONLINE</p>
-</div>
+<main class="dashboard">
 
-<div class="panel">
-  <h2>RADAR SCANNER</h2>
-  <div class="radar" id="radar"></div>
-  <p>SCANNING...</p>
-</div>
+  <section class="panel">
+    <h2>ARC REACTOR</h2>
+    <div class="reactor" id="reactor">
+      <div class="core"></div>
+    </div>
+    <p id="reactor-status" class="status">
+      ENERGY CORE: ONLINE
+    </p>
+  </section>
 
-<div class="panel">
-  <h2>SYSTEM STATUS</h2>
-  <p id="status">ALL SYSTEMS OPERATIONAL</p>
-  <p>STARK HUD VERSION 1.0</p>
-</div>
+  <section class="panel">
+    <h2>RADAR SCANNER</h2>
+    <div class="radar" id="radar"></div>
+    <p class="status" id="radar-status">
+      SCANNING...
+    </p>
+  </section>
 
-<div class="panel">
-  <h2>CONTROL CENTER</h2>
-  <button onclick="toggleReactor()">REACTOR ON/OFF</button>
-  <button onclick="toggleRadar()">RADAR ON/OFF</button>
-  <button onclick="resetSystem()">SYSTEM RESET</button>
-</div>
+  <section class="panel monitor">
+    <h2>SYSTEM MONITOR</h2>
+
+    <p>CPU LOAD <span id="cpu">32%</span></p>
+    <div class="bar">
+      <div class="fill" id="cpu-bar" style="width:32%"></div>
+    </div>
+
+    <p>MEMORY <span id="ram">58%</span></p>
+    <div class="bar">
+      <div class="fill" id="ram-bar" style="width:58%"></div>
+    </div>
+
+    <p>NETWORK: <span class="status">CONNECTED</span></p>
+    <p>SYSTEM: <span class="status">OPERATIONAL</span></p>
+    <p class="footer">STARK DIAGNOSTICS v2.0</p>
+  </section>
+
+  <section class="panel controls">
+    <h2>CONTROL CENTER</h2>
+
+    <button onclick="toggleReactor()">
+      REACTOR ON/OFF
+    </button>
+
+    <button onclick="toggleRadar()">
+      RADAR ON/OFF
+    </button>
+
+    <button onclick="resetSystem()">
+      SYSTEM RESET
+    </button>
+
+    <p id="status" class="status">
+      ALL SYSTEMS OPERATIONAL
+    </p>
+
+    <p class="footer">
+      STARK INDUSTRIES // HUD 02
+    </p>
+  </section>
+
+</main>
 
 <script>
 let reactorOn = true;
 let radarOn = true;
 
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("stark-time")
+    .textContent = now.toLocaleTimeString("nl-NL");
+
+  document.getElementById("stark-date")
+    .textContent = now.toLocaleDateString("nl-NL", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).toUpperCase();
+}
+
 function toggleReactor() {
   reactorOn = !reactorOn;
+
   document.getElementById("reactor")
     .classList.toggle("off", !reactorOn);
+
+  document.getElementById("reactor-status")
+    .textContent = reactorOn
+      ? "ENERGY CORE: ONLINE"
+      : "ENERGY CORE: OFFLINE";
+
   updateStatus();
 }
 
 function toggleRadar() {
   radarOn = !radarOn;
+
   document.getElementById("radar")
     .style.animation = radarOn ? "" : "none";
+
+  document.getElementById("radar-status")
+    .textContent = radarOn ? "SCANNING..." : "SCANNER PAUSED";
+
   updateStatus();
 }
 
@@ -167,59 +362,36 @@ function updateStatus() {
 function resetSystem() {
   reactorOn = true;
   radarOn = true;
+
   document.getElementById("reactor").classList.remove("off");
   document.getElementById("radar").style.animation = "";
+
+  document.getElementById("reactor-status").textContent =
+    "ENERGY CORE: ONLINE";
+
+  document.getElementById("radar-status").textContent =
+    "SCANNING...";
+
   updateStatus();
 }
+
+function updateMonitor() {
+  const cpu = Math.floor(Math.random() * 40) + 20;
+  const ram = Math.floor(Math.random() * 30) + 45;
+
+  document.getElementById("cpu").textContent = cpu + "%";
+  document.getElementById("ram").textContent = ram + "%";
+
+  document.getElementById("cpu-bar").style.width = cpu + "%";
+  document.getElementById("ram-bar").style.width = ram + "%";
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+updateMonitor();
+setInterval(updateMonitor, 3000);
 </script>
-<div id="stark-clock">
-  <div id="stark-time">00:00:00</div>
-  <div id="stark-date">LOADING...</div>
-</div>
 
-<style>
-#stark-clock {
-  position: fixed;
-  top: 25px;
-  right: 30px;
-  color: #00cfff;
-  font-family: monospace;
-  text-align: right;
-  text-shadow: 0 0 12px #00cfff;
-  z-index: 9999;
-}
-
-#stark-time {
-  font-size: 32px;
-  letter-spacing: 3px;
-}
-
-#stark-date {
-  font-size: 13px;
-  margin-top: 5px;
-  letter-spacing: 2px;
-}
-</style>
-
-<script>
-function updateStarkClock() {
-  const now = new Date();
-
-  document.getElementById("stark-time").textContent =
-    now.toLocaleTimeString("nl-NL");
-
-  document.getElementById("stark-date").textContent =
-    now.toLocaleDateString("nl-NL", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    }).toUpperCase();
-}
-
-updateStarkClock();
-setInterval(updateStarkClock, 1000);
-</script>
 </body>
 </html>
-

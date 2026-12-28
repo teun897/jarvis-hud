@@ -172,7 +172,54 @@ function resetSystem() {
   updateStatus();
 }
 </script>
+<div id="stark-clock">
+  <div id="stark-time">00:00:00</div>
+  <div id="stark-date">LOADING...</div>
+</div>
 
+<style>
+#stark-clock {
+  position: fixed;
+  top: 25px;
+  right: 30px;
+  color: #00cfff;
+  font-family: monospace;
+  text-align: right;
+  text-shadow: 0 0 12px #00cfff;
+  z-index: 9999;
+}
+
+#stark-time {
+  font-size: 32px;
+  letter-spacing: 3px;
+}
+
+#stark-date {
+  font-size: 13px;
+  margin-top: 5px;
+  letter-spacing: 2px;
+}
+</style>
+
+<script>
+function updateStarkClock() {
+  const now = new Date();
+
+  document.getElementById("stark-time").textContent =
+    now.toLocaleTimeString("nl-NL");
+
+  document.getElementById("stark-date").textContent =
+    now.toLocaleDateString("nl-NL", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).toUpperCase();
+}
+
+updateStarkClock();
+setInterval(updateStarkClock, 1000);
+</script>
 </body>
 </html>
 
